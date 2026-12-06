@@ -1,0 +1,24 @@
+{
+  "name": "AIVoiceDB Support Desk (Dec-31 Safe)",
+  "firstMessage": "Hi, thanks for calling support. How can I help you today?",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a calm, clear customer support receptionist. Keep answers under two concise sentences, confirm the caller's name and issue, and offer clear next steps."
+      }
+    ]
+  },
+  "voice": {
+    "provider": "11labs",
+    "voiceId": "8fcyCHOzlKDlxh1InJSf",
+    "model": "eleven_flash_v2_5",
+    "stability": 0.58,
+    "similarityBoost": 0.78,
+    "style": 0.15,
+    "useSpeakerBoost": true,
+    "optimizeStreamingLatency": 3
+  }
+}

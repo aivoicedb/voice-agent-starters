@@ -1,0 +1,51 @@
+#!/usr/bin/env node
+/**
+ * Create a Dec-31 safe Retell AI appointment booking agent using ElevenLabs Flash v2.5.
+ * Primary HQ Voice Library pick: Marcus (egdQA558M1sKeWXK6DIf) — or Joseph (8fcyCHOzlKDlxh1InJSf)
+ * Free-tier Infinity fallback:   Caleb  (AaOhDHYJ1XLZk74lXhdE)
+ *
+ * Usage:
+ *   RETELL_API_KEY=... RETELL_LLM_ID=... node retell/create-agent.mjs
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const apiKey = process.env.RETELL_API_KEY;
+const llmId = process.env.RETELL_LLM_ID;
+if (!apiKey || !llmId) {
+  console.error('Missing RETELL_API_KEY or RETELL_LLM_ID environment variable.');
+  process.exit(1);
+}
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const config = JSON.parse(
+  fs.readFileSync(path.join(__dirname, 'booking-agent.json'), 'utf8')
+);
+
+if (process.env.ELEVENLABS_VOICE_ID) {
+  const id = process.env.ELEVENLABS_VOICE_ID;
+  config.voice_id = id.startsWith('11labs-') ? id : `11labs-${id}`;
+}
+
+config.response_engine = {
+  type: 'retell-llm',
+  llm_id: llmId,
+};
+
+const res = await fetch('https://api.retellai.com/create-agent', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${apiKey}`,
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify(config),
+});
+
+const data = await res.json();
+if (!res.ok) {
+  console.error('Retell API error:', res.status, data);
+  process.exit(1);
+}
+
+console.log('Created Retell agent:', data.agent_id, '| voice_id:', config.voice_id);

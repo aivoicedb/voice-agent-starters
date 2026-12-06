@@ -1,0 +1,10 @@
+{
+  "agent_name": "AIVoiceDB Appointment Coordinator (Dec-31 Safe)",
+  "voice_id": "11labs-egdQA558M1sKeWXK6DIf",
+  "voice_model": "eleven_flash_v2_5",
+  "voice_temperature": 0.65,
+  "voice_speed": 1.0,
+  "responsiveness": 0.9,
+  "interruption_sensitivity": 0.8,
+  "enable_backchannel": true
+}
