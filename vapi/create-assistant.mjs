@@ -2,7 +2,7 @@
 /**
  * Create a Dec-31 safe Vapi AI inbound support assistant using ElevenLabs Flash v2.5.
  * Primary HQ Voice Library pick: Joseph (8fcyCHOzlKDlxh1InJSf)
- * Free-tier Infinity fallback:   Eddie  (l7kNoIfnJKPg7779LI2t)
+ * Infinity alternative (paid API):   Eddie  (l7kNoIfnJKPg7779LI2t)
  *
  * Usage:
  *   VAPI_API_KEY=... node vapi/create-assistant.mjs

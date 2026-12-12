@@ -1,46 +1,54 @@
-# Voice Agent Starters — Vapi AI, Retell AI & LiveKit (ElevenLabs Flash v2.5, Dec 31 Safe)
+# AIVoiceDB voice agents for Vapi, Retell and LiveKit
 
-Production starter templates for real-time phone and web voice agents using **ElevenLabs `eleven_flash_v2_5`** (~75ms TTFB), pre-audited against the **December 31, 2026** ElevenLabs Default Voice retirement.
+> AIVoiceDB is an independent ElevenLabs affiliate. We may earn a commission on referrals and receive rewards when you use our voices.
 
-Every starter is pre-configured with low-latency telephony settings and documents both:
-- **Curated Voice Library HQ picks** (`Joseph` `8fcyCHOzlKDlxh1InJSf` for calm customer support & receptionists; `Marcus` `egdQA558M1sKeWXK6DIf` for upbeat booking & SaaS demos), and
-- **Official free-tier Infinity (∞) fallback IDs** (`Eddie` `l7kNoIfnJKPg7779LI2t` replacing Eric; `Caleb` `AaOhDHYJ1XLZk74lXhdE` replacing Chris).
+Voice Library API calls require a paid ElevenLabs plan, including for Infinity voices. Public voice IDs identify voices. API calls use your credentials and may incur charges.
+
+Use these starters for customer support and appointment booking with `eleven_flash_v2_5`. To switch voices, set `ELEVENLABS_VOICE_ID` to a voice available to your account, for example `l7kNoIfnJKPg7779LI2t` for Eddie.
 
 ## Starters Included
 
-| Directory | Stack | Primary Voice Pick | Free-Tier Infinity Fallback | Playbook |
+| Directory | Stack | Primary Voice Pick | Infinity alternative | Playbook |
 | :--- | :--- | :--- | :--- | :--- |
 | [`vapi/`](vapi/) | Vapi AI JSON + Node 20+ launcher | **Joseph** (`8fcyCHOzlKDlxh1InJSf`) | **Eddie** (`l7kNoIfnJKPg7779LI2t`) | https://aivoicedb.com/platforms/vapi |
 | [`retell/`](retell/) | Retell AI JSON + Node 20+ launcher | **Marcus** (`egdQA558M1sKeWXK6DIf`) | **Caleb** (`AaOhDHYJ1XLZk74lXhdE`) | https://aivoicedb.com/platforms/retell-ai |
 | [`livekit-python/`](livekit-python/) | LiveKit Agents (Python) + Flash v2.5 | **Joseph** (`8fcyCHOzlKDlxh1InJSf`) | **Eddie** (`l7kNoIfnJKPg7779LI2t`) | https://aivoicedb.com/platforms/livekit-and-pipecat |
 
-## Quick Start
+## Quick start
 
-1. Copy `.env.example` to `.env` and fill in your API keys.
-2. **Vapi AI:**
-   ```bash
-   node vapi/create-assistant.mjs
-   ```
-3. **Retell AI:**
-   ```bash
-   node retell/create-agent.mjs
-   ```
-4. **LiveKit Agents (Python):**
-   ```bash
-   cd livekit-python
-   pip install -r requirements.txt
-   python agent.py dev
-   ```
+Set the required environment variables in your shell or a secret manager. See [.env.example](.env.example) for variable names. Never commit credentials. Review the configuration before running a launcher, as it can create resources in your account.
 
-> **Free-tier ElevenLabs API key?** Set `ELEVENLABS_VOICE_ID=l7kNoIfnJKPg7779LI2t` (Eddie ∞) or `AaOhDHYJ1XLZk74lXhdE` (Caleb ∞) in `.env` so every starter uses official ElevenLabs Infinity voices without requiring a paid Voice Library plan.
+### Vapi
 
-## Dec 31, 2026 Audit Tools & Auditions
+Set `VAPI_API_KEY`.
 
-- **Audition voices inline & compare WPM:** https://aivoicedb.com/voices
-- **Customer Service AI Voice Casting Guide:** https://aivoicedb.com/guides/customer-service-ai-voice
-- **Scan your repo for retiring Default Voice IDs:** `npx aivoicedb-audit .` or https://aivoicedb.com/scanner
-- **Zero-key MCP Server:** `https://aivoicedb.com/mcp`
+```bash
+node vapi/create-assistant.mjs
+```
+
+### Retell
+
+Set `RETELL_API_KEY` and `RETELL_LLM_ID`.
+
+```bash
+node retell/create-agent.mjs
+```
+
+### LiveKit
+
+```bash
+cd livekit-python
+uv run --with-requirements requirements.txt agent.py dev
+```
+
+## Tools
+
+- [Compare speaking rates and open official preview links](https://aivoicedb.com/voices)
+- Run `npx aivoicedb-audit .` locally or [scan redacted text in your browser](https://aivoicedb.com/scanner).
+- The remote MCP server at `https://aivoicedb.com/mcp` receives tool inputs. Send only public IDs or redacted examples.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+[MIT](LICENSE) applies to the starters.
+
+ElevenLabs and the ElevenLabs logo are registered trademarks or trademarks of ElevenLabs, Inc. Used with permission. AIVoiceDB is not sponsored by, endorsed by, or affiliated with ElevenLabs except as an independent participant in the ElevenLabs Creator Affiliate Program.

@@ -2,7 +2,7 @@
 /**
  * Create a Dec-31 safe Retell AI appointment booking agent using ElevenLabs Flash v2.5.
  * Primary HQ Voice Library pick: Marcus (egdQA558M1sKeWXK6DIf) — or Joseph (8fcyCHOzlKDlxh1InJSf)
- * Free-tier Infinity fallback:   Caleb  (AaOhDHYJ1XLZk74lXhdE)
+ * Infinity alternative (paid API):   Caleb  (AaOhDHYJ1XLZk74lXhdE)
  *
  * Usage:
  *   RETELL_API_KEY=... RETELL_LLM_ID=... node retell/create-agent.mjs

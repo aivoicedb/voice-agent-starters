@@ -3,7 +3,7 @@ LiveKit Voice Agent starter with ElevenLabs Flash v2.5 (Dec 31, 2026 safe).
 
 Voice IDs:
 - Paid Voice Library HQ (Customer Support): 8fcyCHOzlKDlxh1InJSf (Joseph)
-- Official Free-Tier Infinity Fallback:     l7kNoIfnJKPg7779LI2t (Eddie, replaces retiring Eric)
+- Infinity alternative (paid API):     l7kNoIfnJKPg7779LI2t (Eddie, replaces retiring Eric)
 
 Audition & compare more voices: https://aivoicedb.com/platforms/livekit-and-pipecat
 """
@@ -16,7 +16,7 @@ from livekit.plugins import deepgram, elevenlabs, openai, silero
 load_dotenv()
 
 DEFAULT_HQ_VOICE_ID = "8fcyCHOzlKDlxh1InJSf"  # Joseph (Customer Support HQ)
-FREE_TIER_INFINITY_FALLBACK_ID = "l7kNoIfnJKPg7779LI2t"  # Eddie (Infinity)
+INFINITY_FALLBACK_ID = "l7kNoIfnJKPg7779LI2t"  # Eddie (Infinity)
 
 
 class SupportVoiceAgent(Agent):
