@@ -1,4 +1,4 @@
-# AIVoiceDB voice agents for Vapi, Retell and LiveKit
+# AIVoiceDB voice agents for Vapi, Retell, LiveKit and Pipecat
 
 > AIVoiceDB is an independent ElevenLabs affiliate. We may earn a commission on referrals and receive rewards when you use our voices.
 
@@ -13,6 +13,7 @@ Use these starters for customer support and appointment booking with `eleven_fla
 | [`vapi/`](vapi/) | Vapi AI JSON + Node 20+ launcher | **Joseph** (`8fcyCHOzlKDlxh1InJSf`) | **Eddie** (`l7kNoIfnJKPg7779LI2t`) | https://aivoicedb.com/platforms/vapi |
 | [`retell/`](retell/) | Retell AI JSON + Node 20+ launcher | **Marcus** (`egdQA558M1sKeWXK6DIf`) | **Caleb** (`AaOhDHYJ1XLZk74lXhdE`) | https://aivoicedb.com/platforms/retell-ai |
 | [`livekit-python/`](livekit-python/) | LiveKit Agents (Python) + Flash v2.5 | **Joseph** (`8fcyCHOzlKDlxh1InJSf`) | **Eddie** (`l7kNoIfnJKPg7779LI2t`) | https://aivoicedb.com/platforms/livekit-and-pipecat |
+| [`pipecat-python/`](pipecat-python/) | Pipecat 1.18.0 (Python 3.11+) + Flash v2.5 | **Joseph** (`8fcyCHOzlKDlxh1InJSf`) | **Eddie** (`l7kNoIfnJKPg7779LI2t`) | https://aivoicedb.com/platforms/livekit-and-pipecat |
 
 ## Quick start
 
@@ -39,6 +40,26 @@ node retell/create-agent.mjs
 ```bash
 cd livekit-python
 uv run --with-requirements requirements.txt agent.py dev
+```
+
+### Pipecat
+
+Run the configuration tests with Python 3.11+ and uv. The tests use a simulated key and generate no speech. The first run may download dependencies.
+
+```bash
+cd pipecat-python
+uv run --with-requirements requirements.txt python -m unittest -v
+```
+
+For live speech, add [elevenlabs_voice.py](pipecat-python/elevenlabs_voice.py) to your Pipecat 1.18.0 app and install the [starter requirements](pipecat-python/requirements.txt). Set `ELEVENLABS_API_KEY` on the server. The factory uses Joseph by default. To use Eddie, set `ELEVENLABS_VOICE_ID=l7kNoIfnJKPg7779LI2t`.
+
+Place the speech service after your text generator and before audio output. This example assumes your app already defines `transport`, `stt` and `llm`.
+
+```python
+from pipecat.pipeline.pipeline import Pipeline
+from elevenlabs_voice import create_tts
+
+pipeline = Pipeline([transport.input(), stt, llm, create_tts(), transport.output()])
 ```
 
 ## Tools
