@@ -6,6 +6,52 @@ Voice Library API calls require a paid ElevenLabs plan, including for Infinity v
 
 Use these starters for customer support and appointment booking with `eleven_flash_v2_5`. For Vapi, LiveKit and Pipecat only, set `ELEVENLABS_VOICE_ID` to a voice available to your account, such as `l7kNoIfnJKPg7779LI2t` for Eddie. A public ID does not guarantee access.
 
+## Example migration report
+
+Offline scan of the sample below with [Action v1.1.0](https://github.com/aivoicedb/dec31-audit-action/releases/tag/v1.1.0). Both Default IDs retire December 31, 2026. These are example findings, separate from the current starters.
+
+| Sample file and line | Retiring voice | Official Infinity replacement |
+| --- | --- | --- |
+| `vapi-support.json:2` | Sarah · `EXAVITQu4vr4xnSDxMaL` | [Audition Talia](https://aivoicedb.com/replace/sarah?src=readme-report) · `OZ0L6eISlOejga3XjDFt` |
+| `vapi-story.json:2` | Brian · `nPczCjzI2devNBz1zQrb` | [Audition Sawyer](https://aivoicedb.com/replace/brian?src=readme-report) · `8dEUmyPMdDdK91vboYih` |
+
+[Scan your own exports locally](https://aivoicedb.com/tools/agency-audit?src=readme-report) · [Connect a coding assistant](https://aivoicedb.com/mcp#install)
+
+<details>
+<summary>Copy the sample and guarded Vapi patch</summary>
+
+Save each example as a local JSON file for scanning only. No credentials are needed. Do not run these fixtures against a provider.
+
+`vapi-support.json`
+
+```json
+{
+  "voice":{"provider":"11labs","voiceId":"EXAVITQu4vr4xnSDxMaL"}
+}
+```
+
+`vapi-story.json`
+
+```json
+{
+  "voice":{"provider":"11labs","voiceId":"nPczCjzI2devNBz1zQrb"}
+}
+```
+
+Apply this RFC 6902 JSON Patch to a copy of `vapi-support.json`. It changes only Sarah’s voice ID. Review Brian separately. Stop if a test fails.
+
+```json
+[
+  {"op":"test","path":"/voice/provider","value":"11labs"},
+  {"op":"test","path":"/voice/voiceId","value":"EXAVITQu4vr4xnSDxMaL"},
+  {"op":"replace","path":"/voice/voiceId","value":"OZ0L6eISlOejga3XjDFt"}
+]
+```
+
+Confirm access before deploying. Voice Library API use requires a paid ElevenLabs plan. Retell needs the ID from List Voices in the target workspace.
+
+</details>
+
 ## Starters Included
 
 | Directory | Stack | Primary Voice Pick | Infinity alternative | Playbook |
