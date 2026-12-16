@@ -14,11 +14,6 @@
   "voice": {
     "provider": "11labs",
     "voiceId": "8fcyCHOzlKDlxh1InJSf",
-    "model": "eleven_flash_v2_5",
-    "stability": 0.58,
-    "similarityBoost": 0.78,
-    "style": 0.15,
-    "useSpeakerBoost": true,
-    "optimizeStreamingLatency": 3
+    "model": "eleven_flash_v2_5"
   }
 }

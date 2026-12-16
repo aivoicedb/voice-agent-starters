@@ -4,7 +4,7 @@
 
 Voice Library API calls require a paid ElevenLabs plan, including for Infinity voices. Public voice IDs identify voices. API calls use your credentials and may incur charges.
 
-Use these starters for customer support and appointment booking with `eleven_flash_v2_5`. To switch voices, set `ELEVENLABS_VOICE_ID` to a voice available to your account, for example `l7kNoIfnJKPg7779LI2t` for Eddie.
+Use these starters for customer support and appointment booking with `eleven_flash_v2_5`. For Vapi, LiveKit and Pipecat only, set `ELEVENLABS_VOICE_ID` to a voice available to your account, such as `l7kNoIfnJKPg7779LI2t` for Eddie. A public ID does not guarantee access.
 
 ## Starters Included
 
@@ -29,7 +29,7 @@ node vapi/create-assistant.mjs
 
 ### Retell
 
-Set `RETELL_API_KEY` and `RETELL_LLM_ID`.
+Set `RETELL_API_KEY` and `RETELL_LLM_ID`. [Import the ElevenLabs voice](https://docs.retellai.com/build/voice) into your Retell workspace. Run [List Voices](https://docs.retellai.com/api-references/list-voices) in that workspace and copy the returned `voice_id` exactly into `RETELL_VOICE_ID`.
 
 ```bash
 node retell/create-agent.mjs

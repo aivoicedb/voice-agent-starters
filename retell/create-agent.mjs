@@ -5,7 +5,7 @@
  * Infinity alternative (paid API):   Caleb  (AaOhDHYJ1XLZk74lXhdE)
  *
  * Usage:
- *   RETELL_API_KEY=... RETELL_LLM_ID=... node retell/create-agent.mjs
+ *   RETELL_API_KEY=... RETELL_LLM_ID=... RETELL_VOICE_ID=... node retell/create-agent.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,8 +13,9 @@ import { fileURLToPath } from 'node:url';
 
 const apiKey = process.env.RETELL_API_KEY;
 const llmId = process.env.RETELL_LLM_ID;
-if (!apiKey || !llmId) {
-  console.error('Missing RETELL_API_KEY or RETELL_LLM_ID environment variable.');
+const voiceId = process.env.RETELL_VOICE_ID?.trim();
+if (!apiKey || !llmId || !voiceId || voiceId === 'REPLACE_WITH_RETELL_VOICE_ID') {
+  console.error('Set RETELL_API_KEY, RETELL_LLM_ID and RETELL_VOICE_ID from Retell List Voices.');
   process.exit(1);
 }
 
@@ -23,10 +24,7 @@ const config = JSON.parse(
   fs.readFileSync(path.join(__dirname, 'booking-agent.json'), 'utf8')
 );
 
-if (process.env.ELEVENLABS_VOICE_ID) {
-  const id = process.env.ELEVENLABS_VOICE_ID;
-  config.voice_id = id.startsWith('11labs-') ? id : `11labs-${id}`;
-}
+config.voice_id = voiceId;
 
 config.response_engine = {
   type: 'retell-llm',
