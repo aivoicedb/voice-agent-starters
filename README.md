@@ -62,6 +62,20 @@ from elevenlabs_voice import create_tts
 pipeline = Pipeline([transport.input(), stt, llm, create_tts(), transport.output()])
 ```
 
+## Plan a Vapi voice integration
+
+Use the [agency bulk auditor](https://aivoicedb.com/tools/agency-audit) to find retiring voice IDs in local agent exports. For Vapi, send a read-only `POST` to `https://aivoicedb.com/api/voice-plan` with `Content-Type: application/json`.
+
+```json
+{"platform":"vapi","use_case":"customer support"}
+```
+
+For a migration, replace `use_case` with `source_id` and the public retiring voice ID from the audit. You can pass the same inputs to `plan_voice_integration` via [AIVoiceDB MCP](https://aivoicedb.com/mcp). Send only public IDs and generic use cases. Keep agent exports local.
+
+If a candidate is returned, review `candidates[0].config` for the proposed settings. When the planner matches a retiring ID and returns `candidates[0].patch`, review the RFC 6902 operations against a local copy of the export before applying them. The planner leaves the agent unchanged. The patch targets the local JSON document. Use the provider's documented body for API requests.
+
+For Retell, look up the replacement `voice_id` in the target workspace and enter it manually.
+
 ## Tools
 
 - [Compare speaking rates and open official preview links](https://aivoicedb.com/voices)
