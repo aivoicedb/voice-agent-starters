@@ -82,6 +82,14 @@ If a candidate is returned, review `candidates[0].config` for the proposed setti
 
 For Retell, look up the replacement `voice_id` in the target workspace and enter it manually.
 
+## Audit voice IDs in GitHub Actions
+
+In a GitHub fork with Actions enabled, open **Actions → Audit ElevenLabs voice IDs → Run workflow**. It also runs on pushes to `main` and on pull requests. Cloning locally does not start CI.
+
+The workflow pins [AIVoiceDB v1.1.0](https://github.com/aivoicedb/dec31-audit-action/releases/tag/v1.1.0) and checks LiveKit, Pipecat, Vapi and Retell starter files plus `.env.example`. It skips the Pipecat reference map and Python test fixtures. The scan runs offline without an ElevenLabs key.
+
+Open the run summary for counts and audition links. A match fails the check. Download **voice-migration** under **Artifacts** within one day for Markdown, HTML and JSON with relative paths and line numbers. Review dynamic IDs separately. For Retell, set `RETELL_VOICE_ID` to the `voice_id` returned by List Voices in the target workspace.
+
 ## Tools
 
 - [Compare speaking rates and open official preview links](https://aivoicedb.com/voices)
