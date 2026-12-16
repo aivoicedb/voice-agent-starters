@@ -44,6 +44,12 @@ uv run --with-requirements requirements.txt agent.py dev
 
 ### Pipecat
 
+In [Pipecat examples #278](https://github.com/pipecat-ai/pipecat-examples/pull/278), an unset or blank `ELEVENLABS_VOICE_ID` keeps each Modal bot's default, including River for OpenAI. This starter uses Joseph when unset and rejects empty or whitespace-only values.
+
+Set `ELEVENLABS_VOICE_ID` in your shell and run `python check_voice.py` from [pipecat-python/](pipecat-python/). This offline check needs no API key or extra packages and makes no changes. Review unknown IDs manually or scan local exports with the [agency bulk auditor](https://aivoicedb.com/tools/agency-audit).
+
+River (`SAz9YHcvj6GT2YYXdXww`) retires December 31, 2026. To switch to Elowen, confirm your account has access, then set `ELEVENLABS_VOICE_ID=dvbL7qkNGZY1IqPGZAjM` in the server environment. Voice Library API use requires a paid ElevenLabs plan.
+
 Run the configuration tests with Python 3.11+ and uv. The tests use a simulated key and generate no speech. The first run may download dependencies.
 
 ```bash

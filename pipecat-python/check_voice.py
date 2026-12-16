@@ -1,0 +1,38 @@
+"""Offline ELEVENLABS_VOICE_ID preflight for this starter. Never imports the SDK."""
+
+import json
+import os
+from pathlib import Path
+
+CATALOG = json.loads(Path(__file__).with_name("voice_ids.json").read_text("utf-8"))
+DEFAULT = "8fcyCHOzlKDlxh1InJSf"
+KNOWN = {row["id"]: row["replacement"] for row in CATALOG["retiring"].values()}
+KNOWN[DEFAULT] = "Joseph"
+ACCESS = "Verify workspace access. Voice Library API use requires a paid plan."
+
+
+def check(value: str | None) -> tuple[int, str]:
+    if value is None:
+        return (
+            0,
+            f"Unset. This starter defaults to Joseph. Other bots may differ. {ACCESS}",
+        )
+    value = value.strip()
+    if not value:
+        return 2, "Blank override. Set ELEVENLABS_VOICE_ID or unset it in this starter."
+    if row := CATALOG["retiring"].get(value):
+        return 1, (
+            f"{row['name']} retires {CATALOG['cutoff']}. "
+            f"Audition {row['replacement']} ({row['id']}) before changing the ID. {ACCESS}"
+        )
+    if name := CATALOG["legacy"].get(value):
+        return 2, f"Legacy {name}. Review manually. No automatic December 31 mapping."
+    if name := KNOWN.get(value):
+        return 0, f"{name} is outside this snapshot's retirement list. {ACCESS}"
+    return 2, "Unrecognized ID. Review spelling, provider and access manually."
+
+
+if __name__ == "__main__":
+    status, message = check(os.getenv("ELEVENLABS_VOICE_ID"))
+    print(f"Offline list verified {CATALOG['verified']}. {message}")
+    raise SystemExit(status)

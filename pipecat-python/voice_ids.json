@@ -1,0 +1,113 @@
+{
+  "cutoff": "2026-12-31",
+  "verified": "2026-12-07",
+  "source": "https://aivoicedb.com/dec-31.json",
+  "retiring": {
+    "nPczCjzI2devNBz1zQrb": {
+      "name": "Brian",
+      "replacement": "Sawyer",
+      "id": "8dEUmyPMdDdK91vboYih"
+    },
+    "TX3LPaxmHKxFdv7VOQHJ": {
+      "name": "Liam",
+      "replacement": "Lawrence",
+      "id": "ktkP7Nsj67dw2zcplQYt"
+    },
+    "CwhRBWXzGAHq8TQ4Fs17": {
+      "name": "Roger",
+      "replacement": "Darian",
+      "id": "gOupLcAkjEnguROwi4oS"
+    },
+    "bIHbv24MWmeRgasZH58o": {
+      "name": "Will",
+      "replacement": "Warren",
+      "id": "7QN34D2r3hCNwbOYIeK0"
+    },
+    "cjVigY5qzO86Huf0OWal": {
+      "name": "Eric",
+      "replacement": "Eddie",
+      "id": "l7kNoIfnJKPg7779LI2t"
+    },
+    "iP95p4xoKVk53GoZ742B": {
+      "name": "Chris",
+      "replacement": "Caleb",
+      "id": "AaOhDHYJ1XLZk74lXhdE"
+    },
+    "pqHfZKP75CvOlQylNhV4": {
+      "name": "Bill",
+      "replacement": "Wyatt",
+      "id": "FrS6cKLB1wg4WYgPa9GW"
+    },
+    "SOYHLrjzK2X1ezoPC6cr": {
+      "name": "Harry",
+      "replacement": "Kaelen",
+      "id": "10NkTYmU7tSz3Kkl3Lex"
+    },
+    "N2lVS1w4EtoT3dr4eOWO": {
+      "name": "Callum",
+      "replacement": "Callum",
+      "id": "fs2OqxduwXgp9foh2xjK"
+    },
+    "JBFqnCBsd6RMkjVDRZzb": {
+      "name": "George",
+      "replacement": "Eldrin",
+      "id": "6WwXjDDEMyNmFG95zycZ"
+    },
+    "onwK4e9ZLuTAKqWW03F9": {
+      "name": "Daniel",
+      "replacement": "Finley",
+      "id": "fnYMz3F5gMEDGMWcH1ex"
+    },
+    "IKne3meq5aSn9XLyUdCD": {
+      "name": "Charlie",
+      "replacement": "Baxter",
+      "id": "jSuBIjxMKhqIfb0wCK1F"
+    },
+    "EXAVITQu4vr4xnSDxMaL": {
+      "name": "Sarah",
+      "replacement": "Talia",
+      "id": "OZ0L6eISlOejga3XjDFt"
+    },
+    "cgSgspJ2msm6clMCkdW9": {
+      "name": "Jessica",
+      "replacement": "Jade",
+      "id": "g7LVvkPWALzPxOQbF6OE"
+    },
+    "FGY2WhTYpPnrIDTdsKH5": {
+      "name": "Laura",
+      "replacement": "Elara",
+      "id": "WQP7cQUF5aAS6Axh5yaa"
+    },
+    "XrExE9yKIg1WjnnlVkGX": {
+      "name": "Matilda",
+      "replacement": "Maisie",
+      "id": "QtY3JBOUKEB5xzrRfOKc"
+    },
+    "SAz9YHcvj6GT2YYXdXww": {
+      "name": "River",
+      "replacement": "Elowen",
+      "id": "dvbL7qkNGZY1IqPGZAjM"
+    },
+    "Xb7hH8MSUJpSbSDYk0k2": {
+      "name": "Alice",
+      "replacement": "Alicia",
+      "id": "BFd5oBc2DDna33pSi4Gf"
+    },
+    "pFZP5JQG7iQjIQuC4Bku": {
+      "name": "Lily",
+      "replacement": "Florence",
+      "id": "22N9cF8z0o7y23njdyaY"
+    }
+  },
+  "legacy": {
+    "pNInz6obpgDQGcFmaJgB": "Adam",
+    "21m00Tcm4TlvDq8ikWAM": "Rachel",
+    "ErXwobaYiN019PkySvjV": "Antoni",
+    "TxGEqnHWrfWFTfGW9XjX": "Josh",
+    "VR6AewLTigWG4xSOukaG": "Arnold",
+    "AZnzlk1XvdvUeBnXmlld": "Domi",
+    "MF3mGyEYCl7XYWbV9V6O": "Elli",
+    "yoZ06aMxZJJ28mfd3POQ": "Sam",
+    "2EiwWnXFnvU5JabPnv8n": "Clyde"
+  }
+}
