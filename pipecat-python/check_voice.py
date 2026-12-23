@@ -25,8 +25,13 @@ def check(value: str | None) -> tuple[int, str]:
             f"{row['name']} retires {CATALOG['cutoff']}. "
             f"Audition {row['replacement']} ({row['id']}) before changing the ID. {ACCESS}"
         )
+    if name := CATALOG["unlisted"].get(value):
+        return 2, (
+            f"{name} is a Default voice, and all Default voices expire {CATALOG['cutoff']}. "
+            "ElevenLabs lists no replacement for it. Choose one manually."
+        )
     if name := CATALOG["legacy"].get(value):
-        return 2, f"Legacy {name}. Review manually. No automatic December 31 mapping."
+        return 2, f"Legacy {name}. This ID already returns a different voice. See https://aivoicedb.com/legacy-voices"
     if name := KNOWN.get(value):
         return 0, f"{name} is outside this snapshot's retirement list. {ACCESS}"
     return 2, "Unrecognized ID. Review spelling, provider and access manually."

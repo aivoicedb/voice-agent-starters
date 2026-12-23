@@ -25,10 +25,17 @@ class CheckVoiceTests(unittest.TestCase):
         self.assertIn("2026-12-31", message)
 
     def test_legacy_never_auto_replaced(self):
-        self.assertEqual(len(CATALOG["legacy"]), 9)
+        self.assertEqual(len(CATALOG["legacy"]), 8)
         for old in CATALOG["legacy"]:
             self.assertEqual(check(old)[0], 2)
-        self.assertIn("Legacy Adam", check("pNInz6obpgDQGcFmaJgB")[1])
+        self.assertIn("Legacy Rachel", check("21m00Tcm4TlvDq8ikWAM")[1])
+
+    def test_unlisted_defaults_need_a_manual_choice(self):
+        for old, name in CATALOG["unlisted"].items():
+            status, message = check(old)
+            self.assertEqual(status, 2)
+            self.assertIn(name, message)
+            self.assertIn("no replacement", message)
 
     def test_starter_defaults(self):
         self.assertEqual(check(None)[0], 0)
