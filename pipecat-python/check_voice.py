@@ -25,6 +25,11 @@ def check(value: str | None) -> tuple[int, str]:
             f"{row['name']} retires {CATALOG['cutoff']}. "
             f"Audition {row['replacement']} ({row['id']}) before changing the ID. {ACCESS}"
         )
+    if row := CATALOG["broken"].get(value):
+        return 2, (
+            f"ElevenLabs lists this ID for {row['name']}, but it returns voice_not_found. "
+            f"Audition the Voice Library voice with the same name ({row['id']}). {ACCESS}"
+        )
     if name := CATALOG["unlisted"].get(value):
         return 2, (
             f"{name} is a Default voice, and all Default voices expire {CATALOG['cutoff']}. "

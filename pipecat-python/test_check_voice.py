@@ -18,6 +18,12 @@ class CheckVoiceTests(unittest.TestCase):
                 self.assertIn("paid plan", message)
                 self.assertEqual(check(row["id"])[0], 0)
 
+    def test_broken_callum_id_points_to_the_working_one(self):
+        status, message = check("fs2OqxduwXgp9foh2xjK")
+        self.assertEqual(status, 2)
+        self.assertIn("5OSluWlAJntR1KG2pWaB", message)
+        self.assertIn("voice_not_found", message)
+
     def test_river(self):
         status, message = check(" SAz9YHcvj6GT2YYXdXww ")
         self.assertEqual(status, 1)
