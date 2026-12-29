@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Create a Dec-31 safe Retell AI appointment booking agent using ElevenLabs Flash v2.5.
- * Primary HQ Voice Library pick: Marcus (egdQA558M1sKeWXK6DIf) — or Joseph (8fcyCHOzlKDlxh1InJSf)
+ * Voice Library pick: Marcus (egdQA558M1sKeWXK6DIf), 2x credits, can vary by plan. Calmer: Joseph (8fcyCHOzlKDlxh1InJSf)
  * Infinity alternative (paid API):   Caleb  (AaOhDHYJ1XLZk74lXhdE)
  *
  * Usage:

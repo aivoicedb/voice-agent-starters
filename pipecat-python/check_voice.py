@@ -16,7 +16,7 @@ def check(value: str | None) -> tuple[int, str]:
     if value is None:
         return (
             0,
-            f"Unset. This starter defaults to Marcus. Other bots may differ. {ACCESS}",
+            f"Unset. This starter defaults to Marcus, who uses 2x credits (can vary by plan). Other bots may differ. {ACCESS}",
         )
     value = value.strip()
     if not value:
