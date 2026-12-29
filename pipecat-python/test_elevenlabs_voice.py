@@ -11,7 +11,7 @@ class SpeechStageTests(unittest.TestCase):
     @patch.dict(os.environ, {"ELEVENLABS_API_KEY": "offline-test"}, clear=True)
     def test_default_stage(self):
         stage = create_tts()
-        self.assertEqual(stage.settings.voice, "8fcyCHOzlKDlxh1InJSf")
+        self.assertEqual(stage.settings.voice, "egdQA558M1sKeWXK6DIf")
         self.assertEqual(stage.settings.model, "eleven_flash_v2_5")
         self.assertIn(stage, Pipeline([stage]).processors)
 

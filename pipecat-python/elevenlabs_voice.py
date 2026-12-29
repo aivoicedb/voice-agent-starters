@@ -2,7 +2,7 @@ import os
 
 from pipecat.services.elevenlabs.tts import ElevenLabsTTSService
 
-DEFAULT_VOICE_ID = "8fcyCHOzlKDlxh1InJSf"  # Joseph
+DEFAULT_VOICE_ID = "egdQA558M1sKeWXK6DIf"  # Marcus
 
 
 def create_tts() -> ElevenLabsTTSService:
@@ -12,7 +12,7 @@ def create_tts() -> ElevenLabsTTSService:
 
     voice_id = os.getenv("ELEVENLABS_VOICE_ID", DEFAULT_VOICE_ID).strip()
     if not voice_id:
-        raise ValueError("Set ELEVENLABS_VOICE_ID or unset it to use Joseph.")
+        raise ValueError("Set ELEVENLABS_VOICE_ID or unset it to use Marcus.")
 
     return ElevenLabsTTSService(
         api_key=api_key,

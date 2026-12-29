@@ -45,7 +45,8 @@ class CheckVoiceTests(unittest.TestCase):
 
     def test_starter_defaults(self):
         self.assertEqual(check(None)[0], 0)
-        self.assertIn("Joseph", check(None)[1])
+        self.assertIn("Marcus", check(None)[1])
+        self.assertEqual(check("egdQA558M1sKeWXK6DIf")[0], 0)
         self.assertEqual(check("8fcyCHOzlKDlxh1InJSf")[0], 0)
         self.assertEqual(check("  ")[0], 2)
 

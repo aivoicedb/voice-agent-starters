@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Create a Dec-31 safe Vapi AI inbound support assistant using ElevenLabs Flash v2.5.
- * Primary HQ Voice Library pick: Joseph (8fcyCHOzlKDlxh1InJSf)
+ * Voice Library pick: Marcus (egdQA558M1sKeWXK6DIf), 2x credits, can vary by plan
+ * Calmer option: Joseph (8fcyCHOzlKDlxh1InJSf)
  * Infinity alternative (paid API):   Eddie  (l7kNoIfnJKPg7779LI2t)
  *
  * Usage:
