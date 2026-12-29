@@ -71,7 +71,7 @@ Confirm access before deploying. Voice Library API use requires a paid ElevenLab
 | [`livekit-python/`](livekit-python/) | LiveKit Agents (Python) + Flash v2.5 | **Marcus** (`egdQA558M1sKeWXK6DIf`) | **Eddie** (`l7kNoIfnJKPg7779LI2t`) | https://aivoicedb.com/platforms/livekit-and-pipecat |
 | [`pipecat-python/`](pipecat-python/) | Pipecat 1.18.0 (Python 3.11+) + Flash v2.5 | **Marcus** (`egdQA558M1sKeWXK6DIf`) | **Eddie** (`l7kNoIfnJKPg7779LI2t`) | https://aivoicedb.com/platforms/livekit-and-pipecat |
 
-Marcus is upbeat. For a calmer support line, use **Joseph** (`8fcyCHOzlKDlxh1InJSf`). Marcus uses 2x credits on ElevenLabs, though this can vary by plan. We create and promote both voices, and we earn more when you use Marcus.
+Marcus is upbeat. For a calmer support line, use **Joseph** (`8fcyCHOzlKDlxh1InJSf`). For high-energy sales calls, product demos and onboarding, try **Tim Hook** (`apOzcbHULxCnvWfHPd41`). He speaks fast, so check that callers catch every digit. Marcus and Tim Hook use 2x credits on ElevenLabs, though this can vary by plan. We create and promote all three voices, and we earn more when you use Marcus or Tim Hook.
 
 ## Quick start
 
