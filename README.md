@@ -66,12 +66,12 @@ Confirm access before deploying. Voice Library API use requires a paid ElevenLab
 
 | Directory | Stack | Primary Voice Pick | Infinity alternative | Playbook |
 | :--- | :--- | :--- | :--- | :--- |
-| [`vapi/`](vapi/) | Vapi AI JSON + Node 20+ launcher | **Marcus** (`egdQA558M1sKeWXK6DIf`) | **Eddie** (`l7kNoIfnJKPg7779LI2t`) | https://aivoicedb.com/platforms/vapi |
-| [`retell/`](retell/) | Retell AI JSON + Node 20+ launcher | **Marcus** (`egdQA558M1sKeWXK6DIf`) | **Caleb** (`AaOhDHYJ1XLZk74lXhdE`) | https://aivoicedb.com/platforms/retell-ai |
-| [`livekit-python/`](livekit-python/) | LiveKit Agents (Python) + Flash v2.5 | **Marcus** (`egdQA558M1sKeWXK6DIf`) | **Eddie** (`l7kNoIfnJKPg7779LI2t`) | https://aivoicedb.com/platforms/livekit-and-pipecat |
-| [`pipecat-python/`](pipecat-python/) | Pipecat 1.18.0 (Python 3.11+) + Flash v2.5 | **Marcus** (`egdQA558M1sKeWXK6DIf`) | **Eddie** (`l7kNoIfnJKPg7779LI2t`) | https://aivoicedb.com/platforms/livekit-and-pipecat |
+| [`vapi/`](vapi/) | Vapi AI JSON + Node 20+ launcher | **Tim Hook** (`apOzcbHULxCnvWfHPd41`) | **Eddie** (`l7kNoIfnJKPg7779LI2t`) | https://aivoicedb.com/platforms/vapi |
+| [`retell/`](retell/) | Retell AI JSON + Node 20+ launcher | **Tim Hook** (`apOzcbHULxCnvWfHPd41`) | **Caleb** (`AaOhDHYJ1XLZk74lXhdE`) | https://aivoicedb.com/platforms/retell-ai |
+| [`livekit-python/`](livekit-python/) | LiveKit Agents (Python) + Flash v2.5 | **Tim Hook** (`apOzcbHULxCnvWfHPd41`) | **Eddie** (`l7kNoIfnJKPg7779LI2t`) | https://aivoicedb.com/platforms/livekit-and-pipecat |
+| [`pipecat-python/`](pipecat-python/) | Pipecat 1.18.0 (Python 3.11+) + Flash v2.5 | **Tim Hook** (`apOzcbHULxCnvWfHPd41`) | **Eddie** (`l7kNoIfnJKPg7779LI2t`) | https://aivoicedb.com/platforms/livekit-and-pipecat |
 
-Marcus is upbeat. For a calmer support line, use **Joseph** (`8fcyCHOzlKDlxh1InJSf`). For high-energy sales calls, product demos and onboarding, try **Tim Hook** (`apOzcbHULxCnvWfHPd41`). He speaks fast, so check that callers catch every digit. Marcus and Tim Hook use 2x credits on ElevenLabs, though this can vary by plan. We create and promote all three voices, and we earn more when you use Marcus or Tim Hook.
+Tim Hook is upbeat and suits support, receptionists, sales calls and onboarding. He speaks fast, so check that callers catch every digit. For a clear, more measured line, an IVR menu or upset callers, use **Marcus** (`egdQA558M1sKeWXK6DIf`). **Colby** (`XXxEgZQUteXm4aqJs5PQ`) is a slower, warmer third option with a Southern accent. All three use 2x credits on ElevenLabs, though this can vary by plan. We create and promote these voices, and we earn more when you use them. For a voice that uses 1x credits, or one that Twilio Conversation Relay carries, use **Joseph** (`8fcyCHOzlKDlxh1InJSf`).
 
 ## Quick start
 
@@ -102,7 +102,7 @@ uv run --with-requirements requirements.txt agent.py dev
 
 ### Pipecat
 
-In [Pipecat examples #278](https://github.com/pipecat-ai/pipecat-examples/pull/278), an unset or blank `ELEVENLABS_VOICE_ID` keeps each Modal bot's default, including River for OpenAI. This starter uses Marcus when unset and rejects empty or whitespace-only values.
+In [Pipecat examples #278](https://github.com/pipecat-ai/pipecat-examples/pull/278), an unset or blank `ELEVENLABS_VOICE_ID` keeps each Modal bot's default, including River for OpenAI. This starter uses Tim Hook when unset and rejects empty or whitespace-only values.
 
 Set `ELEVENLABS_VOICE_ID` in your shell and run `python check_voice.py` from [pipecat-python/](pipecat-python/). This offline check needs no API key or extra packages and makes no changes. Review unknown IDs manually or scan local exports with the [agency bulk auditor](https://aivoicedb.com/tools/agency-audit).
 
@@ -115,7 +115,7 @@ cd pipecat-python
 uv run --with-requirements requirements.txt python -m unittest -v
 ```
 
-For live speech, add [elevenlabs_voice.py](pipecat-python/elevenlabs_voice.py) to your Pipecat 1.18.0 app and install the [starter requirements](pipecat-python/requirements.txt). Set `ELEVENLABS_API_KEY` on the server. The factory uses Marcus by default. To use Eddie, set `ELEVENLABS_VOICE_ID=l7kNoIfnJKPg7779LI2t`.
+For live speech, add [elevenlabs_voice.py](pipecat-python/elevenlabs_voice.py) to your Pipecat 1.18.0 app and install the [starter requirements](pipecat-python/requirements.txt). Set `ELEVENLABS_API_KEY` on the server. The factory uses Tim Hook by default. To use Eddie, set `ELEVENLABS_VOICE_ID=l7kNoIfnJKPg7779LI2t`.
 
 Place the speech service after your text generator and before audio output. This example assumes your app already defines `transport`, `stt` and `llm`.
 

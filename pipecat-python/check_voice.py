@@ -5,9 +5,11 @@ import os
 from pathlib import Path
 
 CATALOG = json.loads(Path(__file__).with_name("voice_ids.json").read_text("utf-8"))
-DEFAULT = "egdQA558M1sKeWXK6DIf"
+DEFAULT = "apOzcbHULxCnvWfHPd41"
 KNOWN = {row["id"]: row["replacement"] for row in CATALOG["retiring"].values()}
-KNOWN[DEFAULT] = "Marcus"
+KNOWN[DEFAULT] = "Tim Hook"
+KNOWN["egdQA558M1sKeWXK6DIf"] = "Marcus"
+KNOWN["XXxEgZQUteXm4aqJs5PQ"] = "Colby"
 KNOWN["8fcyCHOzlKDlxh1InJSf"] = "Joseph"
 ACCESS = "Verify workspace access. Voice Library API use requires a paid plan."
 
@@ -16,7 +18,7 @@ def check(value: str | None) -> tuple[int, str]:
     if value is None:
         return (
             0,
-            f"Unset. This starter defaults to Marcus, who uses 2x credits (can vary by plan). Other bots may differ. {ACCESS}",
+            f"Unset. This starter defaults to Tim Hook, who uses 2x credits (can vary by plan). We earn more when you use him. Other bots may differ. {ACCESS}",
         )
     value = value.strip()
     if not value:
