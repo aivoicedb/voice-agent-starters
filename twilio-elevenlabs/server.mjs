@@ -3,7 +3,7 @@ import { randomBytes, timingSafeEqual } from 'node:crypto';
 import http from 'node:http';
 import twilio from 'twilio';
 import { WebSocketServer } from 'ws';
-import { bridgeCall } from './bridge.mjs';
+import { bridgeCall, parseEvent } from './bridge.mjs';
 import { voicesForCall } from './voices.mjs';
 
 const MAX_BODY_BYTES = 64 * 1024;
@@ -55,10 +55,10 @@ async function readForm(req) {
     if (size > MAX_BODY_BYTES) return null;
     chunks.push(chunk);
   }
-  const form = {};
+  const form = Object.create(null); // so a field named __proto__ is signed like any other
   // Twilio signs repeated fields as a list, so keep them all.
   for (const [key, value] of new URLSearchParams(Buffer.concat(chunks).toString('utf8'))) {
-    if (!Object.hasOwn(form, key)) form[key] = value;
+    if (!(key in form)) form[key] = value;
     else form[key] = [].concat(form[key], value);
   }
   return form;
@@ -132,12 +132,7 @@ export function createServer(config, overrides = {}) {
       const startTimer = setTimeout(() => ws.terminate(), overrides.startTimeoutMs ?? 10_000);
       ws.once('close', () => clearTimeout(startTimer));
       const waitForStart = async (raw) => {
-        let event;
-        try {
-          event = JSON.parse(raw);
-        } catch {
-          return;
-        }
+        const event = parseEvent(raw);
         if (event.event !== 'start') return;
         ws.off('message', waitForStart);
         clearTimeout(startTimer);
@@ -162,6 +157,9 @@ export function createServer(config, overrides = {}) {
       ws.on('message', waitForStart);
     });
   });
-  server.on('close', () => sockets.close());
+  // Closing each call's Twilio socket also closes its ElevenLabs conversation.
+  server.endCalls = () => {
+    for (const ws of sockets.clients) ws.close(1001);
+  };
   return server;
 }

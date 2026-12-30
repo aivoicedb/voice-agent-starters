@@ -16,6 +16,7 @@ const server = createServer(config).listen(port, () => {
 for (const signal of ['SIGINT', 'SIGTERM']) {
   process.on(signal, () => {
     server.close();
-    process.exit(0);
+    server.endCalls();
+    setTimeout(() => process.exit(0), 3000).unref();
   });
 }

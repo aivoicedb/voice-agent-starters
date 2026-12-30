@@ -6,6 +6,16 @@ export const ELEVENLABS_API = 'https://api.elevenlabs.io';
 const PHONE_AUDIO = 'ulaw_8000';
 const MAX_BUFFERED_CHUNKS = 500; // about 10 seconds of caller audio
 
+/** Reads a socket message. Anything that is not a JSON object becomes {}, so bad input cannot crash the server. */
+export function parseEvent(raw) {
+  try {
+    const event = JSON.parse(raw);
+    return event && typeof event === 'object' ? event : {};
+  } catch {
+    return {};
+  }
+}
+
 /** The next voice cannot fix this, so stop trying. */
 class SetupError extends Error {}
 
@@ -46,16 +56,12 @@ export async function bridgeCall({ twilio, streamSid, voices, apiKey, agentId, a
   };
 
   twilio.on('message', (raw) => {
-    let event;
-    try {
-      event = JSON.parse(raw);
-    } catch {
-      return;
-    }
+    const event = parseEvent(raw);
     if (event.event === 'media' && event.media?.payload) {
       const chunk = { user_audio_chunk: event.media.payload };
       if (ready) toAgent(chunk);
-      else if (waiting.push(chunk) > MAX_BUFFERED_CHUNKS) waiting.shift();
+      // Keep a copy until the agent speaks, in case the next voice has to take over.
+      if (!heardAudio && waiting.push(chunk) > MAX_BUFFERED_CHUNKS) waiting.shift();
     } else if (event.event === 'mark' && event.mark?.name === 'goodbye') {
       onMark?.();
     } else if (event.event === 'stop') {
@@ -94,12 +100,7 @@ export async function bridgeCall({ twilio, streamSid, voices, apiKey, agentId, a
       });
       socket.on('message', (raw) => {
         if (settled) return;
-        let event;
-        try {
-          event = JSON.parse(raw);
-        } catch {
-          return;
-        }
+        const event = parseEvent(raw);
         if (event.type === 'conversation_initiation_metadata') {
           const formats = event.conversation_initiation_metadata_event ?? {};
           if (formats.agent_output_audio_format !== PHONE_AUDIO || formats.user_input_audio_format !== PHONE_AUDIO) {
@@ -109,9 +110,9 @@ export async function bridgeCall({ twilio, streamSid, voices, apiKey, agentId, a
           clearTimeout(timer);
           ready = true;
           for (const chunk of waiting) toAgent(chunk);
-          waiting = [];
         } else if (event.type === 'audio' && event.audio_event?.audio_base_64) {
           heardAudio = true;
+          waiting = [];
           toTwilio({ event: 'media', media: { payload: event.audio_event.audio_base_64 } });
         } else if (event.type === 'interruption') {
           toTwilio({ event: 'clear' });

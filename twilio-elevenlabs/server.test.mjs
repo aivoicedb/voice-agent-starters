@@ -84,7 +84,7 @@ async function startApp({ eleven = {}, route, env = {} } = {}) {
   const server = createServer(readConfig({ ...ENV, ...env }), {
     log: QUIET, routeUrl: lookup.url, apiBase: elevenLabs.apiBase, retry: RETRY, startTimeoutMs: 300, readyTimeoutMs: 1000,
   });
-  return { base: await listen(server), elevenLabs, lookup };
+  return { base: await listen(server), server, elevenLabs, lookup };
 }
 
 function sign(path, params = {}, token = ENV.TWILIO_AUTH_TOKEN, origin = ORIGIN) {
@@ -131,6 +131,7 @@ test('webhooks: missing, wrong, tampered and misdirected signatures are rejected
       'another account token': [good, sign(path, good, 'someone-elses-token')],
       'changed field': [{ ...good, From: '+15559999' }, sign(path, good)],
       'added field': [{ ...good, Extra: '1' }, sign(path, good)],
+      'added __proto__ field': [[...Object.entries(good), ['__proto__', 'x']], sign(path, good)],
       'signed for another path': [good, sign(path === '/voice' ? '/call-ended' : '/voice', good)],
       'signed for another host': [good, sign(path, good, undefined, 'https://evil.example.com'), { 'X-Forwarded-Host': 'evil.example.com' }],
     };
@@ -223,6 +224,46 @@ test("voice fallback: when overrides are not allowed, the agent's own voice answ
   socket.close();
 });
 
+test('voice fallback: caller audio survives a voice that starts and then fails before speaking', async () => {
+  let first;
+  const { base, elevenLabs } = await startApp({
+    eleven: { onStart: (socket, voice) => { socket.send(metadata()); if (voice === TIM) first = socket; else setTimeout(() => socket.send(audio('aGVsbG8=')), 30); } },
+  });
+  const { socket } = await call(base);
+  const heard = () => elevenLabs.received.filter((m) => m.user_audio_chunk === 'aGVscA==').length;
+  while (!first) await new Promise(setImmediate);
+  socket.send(JSON.stringify({ event: 'media', media: { payload: 'aGVscA==' } }));
+  while (heard() < 1) await new Promise(setImmediate);
+  first.close(1011);
+  await once(socket, 'got:media');
+  assert.equal(heard(), 2, 'both voices must receive it');
+  socket.close();
+});
+
+test('malformed messages on either socket never crash the server', async () => {
+  const odd = ['null', '1', '"x"', '[]', '{', '{"event":"start","start":null}', '{"event":"media","media":null}', '{"type":"audio","audio_event":null}', '{"type":"ping"}'];
+  const { base } = await startApp({ eleven: { onStart: (socket) => { for (const text of odd) socket.send(text); speak(socket); } } });
+  const early = new WebSocket(`${base.replace('http', 'ws')}/media`, { headers: { 'X-Twilio-Signature': sign('/media', {}, undefined, 'wss://calls.example.com') } });
+  await once(early, 'open');
+  for (const text of odd) early.send(text);
+  await once(early, 'close');
+  const { socket } = await call(base);
+  for (const text of odd) socket.send(text);
+  await once(socket, 'got:media');
+  socket.close();
+  assert.equal((await fetch(`${base}/health`)).status, 200);
+});
+
+test('shutdown closes the caller and the ElevenLabs conversation', async () => {
+  let closed;
+  const { base, server } = await startApp({ eleven: { onStart: (socket) => { closed = once(socket, 'close'); speak(socket); } } });
+  const { socket } = await call(base);
+  await once(socket, 'got:media');
+  server.endCalls();
+  assert.equal((await once(socket, 'close'))[0], 1001);
+  await closed;
+});
+
 test('voice fallback: a conversation that never starts times out and moves on', async () => {
   const { base, elevenLabs } = await startApp({ eleven: { onStart: (socket, voice) => voice === TIM || speak(socket) } });
   const { socket } = await call(base);
@@ -281,6 +322,9 @@ test('caller hangs up: the ElevenLabs conversation is closed, so it stops costin
 
 test('voice lookup: retries, falls back, pins and respects the 1x tier', async () => {
   const pick = (route, extra = {}) => voicesForCall({ useCase: 'support', tier: 'any', routeUrl: route.url, retry: RETRY, log: QUIET, ...extra });
+  // These IDs are not in the built-in list, so this only passes if the live answer is really used.
+  const live = { primary: { voice_id: JOSEPH }, alternatives: [{ voice_id: 'l7kNoIfnJKPg7779LI2t' }, { voice_id: TIM }] };
+  assert.deepEqual(await pick(await fakeRoute([], live), { tier: '1x' }), [JOSEPH, 'l7kNoIfnJKPg7779LI2t', null]);
   const flaky = await fakeRoute([503]);
   assert.deepEqual(await pick(flaky), [TIM, MARCUS, null]);
   assert.equal(flaky.seen.length, 2);
