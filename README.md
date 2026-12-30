@@ -20,7 +20,7 @@ Offline scan of the sample below with [Action v1.1.0](https://github.com/aivoice
 Save the `vapi-support.json` sample below or use your own export. Run with Node.js 18 or newer.
 
 ```sh
-npx aivoicedb-audit@1.2.0 vapi-support.json --report html --output ../voice-review.html
+npx aivoicedb-audit@1.4.0 vapi-support.json --report html --output ../voice-review.html
 ```
 
 Open `../voice-review.html` to see matching lines, preview replacement voices and review deployment examples. Exit code `1` means the scan found a match. Use a fresh output filename each time. npm may download the package. Scanning stays local and needs no API key. Retell requires a workspace `voice_id`. Never apply `--fix` to a Retell export.
@@ -151,7 +151,10 @@ Open the run summary for counts and audition links. A match fails the check. Dow
 ## Tools
 
 - [Compare speaking rates and open official preview links](https://aivoicedb.com/voices)
-- Run `npx aivoicedb-audit .` locally or [scan redacted text in your browser](https://aivoicedb.com/scanner).
+- [AI Receptionist & Voice Agent Casting Guide](https://aivoicedb.com/use-cases/ai-receptionist-voice-agents)
+- [10-second Dec 31 Auto-Patcher](https://aivoicedb.com/dec-31)
+- [Inline Agent Decision Table (/llms.txt)](https://aivoicedb.com/llms.txt)
+- Run `npx aivoicedb-audit@1.4.0 .` locally or [scan redacted text in your browser](https://aivoicedb.com/scanner).
 - The remote MCP server at `https://aivoicedb.com/mcp` receives tool inputs. Send only public IDs or redacted examples.
 
 ## License
