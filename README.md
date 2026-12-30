@@ -1,10 +1,12 @@
-# AIVoiceDB voice agents for Vapi, Retell, LiveKit and Pipecat
+# AIVoiceDB voice agents for Twilio, Vapi, Retell, LiveKit and Pipecat
+
+[![CI](https://github.com/aivoicedb/voice-agent-starters/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/aivoicedb/voice-agent-starters/actions/workflows/ci.yml)
 
 > We create and promote some listed voices and may earn rewards from their use.
 
 Voice Library API calls require a paid ElevenLabs plan, including for Infinity voices. Public voice IDs identify voices. API calls use your credentials and may incur charges.
 
-Use these starters for customer support and appointment booking with `eleven_flash_v2_5`. For Vapi, LiveKit and Pipecat only, set `ELEVENLABS_VOICE_ID` to a voice available to your account, such as `l7kNoIfnJKPg7779LI2t` for Eddie. A public ID does not guarantee access.
+Use these starters for customer support and appointment booking with `eleven_flash_v2_5`. For Vapi, LiveKit, Pipecat and Twilio, set `ELEVENLABS_VOICE_ID` to a voice available to your account, such as `l7kNoIfnJKPg7779LI2t` for Eddie. A public ID does not guarantee access.
 
 ## Example migration report
 
@@ -68,10 +70,34 @@ Confirm access before deploying. Voice Library API use requires a paid ElevenLab
 | :--- | :--- | :--- | :--- | :--- |
 | [`vapi/`](vapi/) | Vapi AI JSON + Node 20+ launcher | **Tim Hook** (`apOzcbHULxCnvWfHPd41`) | **Eddie** (`l7kNoIfnJKPg7779LI2t`) | https://aivoicedb.com/platforms/vapi |
 | [`retell/`](retell/) | Retell AI JSON + Node 20+ launcher | **Tim Hook** (`apOzcbHULxCnvWfHPd41`) | **Caleb** (`AaOhDHYJ1XLZk74lXhdE`) | https://aivoicedb.com/platforms/retell-ai |
+| [`twilio-elevenlabs/`](twilio-elevenlabs/) | Twilio Media Streams + ElevenLabs Agents (Node 20+) | Chosen by [`/api/route`](https://aivoicedb.com/api/route?use_case=support), currently **Tim Hook** (`apOzcbHULxCnvWfHPd41`) | **Eddie** (`l7kNoIfnJKPg7779LI2t`) | [Setup](#twilio-and-elevenlabs-agents) |
 | [`livekit-python/`](livekit-python/) | LiveKit Agents (Python) + Flash v2.5 | **Tim Hook** (`apOzcbHULxCnvWfHPd41`) | **Eddie** (`l7kNoIfnJKPg7779LI2t`) | https://aivoicedb.com/platforms/livekit-and-pipecat |
 | [`pipecat-python/`](pipecat-python/) | Pipecat 1.18.0 (Python 3.11+) + Flash v2.5 | **Tim Hook** (`apOzcbHULxCnvWfHPd41`) | **Eddie** (`l7kNoIfnJKPg7779LI2t`) | https://aivoicedb.com/platforms/livekit-and-pipecat |
 
 Tim Hook is upbeat and suits support, receptionists, sales calls and onboarding. He speaks fast, so check that callers catch every digit. For a clear, more measured line, an IVR menu or upset callers, use **Marcus** (`egdQA558M1sKeWXK6DIf`). **Colby** (`XXxEgZQUteXm4aqJs5PQ`) is a slower, warmer third option with a Southern accent. All three use 2x credits on ElevenLabs, though this can vary by plan. We create and promote these voices, and we earn more when you use them. For a voice that uses 1x credits, or one that Twilio Conversation Relay carries, use **Joseph** (`8fcyCHOzlKDlxh1InJSf`).
+
+## Run with Docker
+
+Copy `.env.example` to `.env`, fill in the values for the starter you want, then start it.
+
+```bash
+cp .env.example .env
+docker compose up livekit
+```
+
+| Command | What you get | Settings you need |
+| :--- | :--- | :--- |
+| `docker compose up livekit` | A worker that joins rooms in your LiveKit project | `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`, `ELEVENLABS_API_KEY`, `OPENAI_API_KEY`, `DEEPGRAM_API_KEY` |
+| `docker compose up pipecat` | An agent you talk to at http://localhost:7860 | `ELEVENLABS_API_KEY`, `OPENAI_API_KEY`, `DEEPGRAM_API_KEY` |
+| `docker compose up twilio` | A phone agent server on port 8080 | [Twilio setup](#twilio-and-elevenlabs-agents) |
+
+Pipecat uses the host network for browser audio. In Docker Desktop, first turn on **Settings → Resources → Network → Enable host networking**. It listens on localhost only, because anyone who can open that page can use your API keys.
+
+### Deploy the LiveKit worker to Render
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/aivoicedb/voice-agent-starters)
+
+Render asks for your keys before it deploys. It runs as a background worker, which has no free plan on Render. The button covers LiveKit only. The Pipecat page needs direct UDP connections, which Render does not accept. For Railway, create a service from this repository and set its root directory to `livekit-python` or `twilio-elevenlabs`. Railway then builds the Dockerfile there.
 
 ## Quick start
 
@@ -92,6 +118,32 @@ Set `RETELL_API_KEY` and `RETELL_LLM_ID`. [Import the ElevenLabs voice](https://
 ```bash
 node retell/create-agent.mjs
 ```
+
+### Twilio and ElevenLabs Agents
+
+This server answers a Twilio phone number with your ElevenLabs agent. It uses your own accounts, and calls cost money on both.
+
+1. In ElevenLabs, open your agent. Set the voice output format and the user input format to **μ-law 8000 Hz**.
+2. In the agent's **Security** settings, allow the **Voice** override. Without it, the agent answers in the voice saved on the agent.
+3. Set `PUBLIC_BASE_URL`, `TWILIO_AUTH_TOKEN`, `ELEVENLABS_API_KEY` and `ELEVENLABS_AGENT_ID` in `.env`. `PUBLIC_BASE_URL` is the https address of a tunnel or host that reaches port 8080.
+4. Run `docker compose up twilio`, or without Docker (Node.js 20.6+):
+
+```bash
+cd twilio-elevenlabs
+npm ci
+node --env-file=../.env index.mjs
+```
+
+5. In Twilio, set your number's voice webhook to `https://your-address/voice` with **HTTP POST**.
+
+What it handles:
+
+- **Signatures.** Webhooks and the audio socket are refused unless Twilio signed them with your auth token. The audio socket also needs a one-time token issued for that call.
+- **Voice choice.** `ELEVENLABS_VOICE_ID` is tried first if you set it. Next come two voices from `https://aivoicedb.com/api/route` for your `VOICE_USE_CASE` and `VOICE_TIER`, or a short built-in list if that lookup fails. Last is the voice saved on your agent. The lookup sends only the use case, tier and platform. It ranks voices that we create and promote, and we earn more when you use them.
+- **Retries.** Timeouts, rate limits and server errors are retried with a short wait. A bad key is not retried.
+- **Fallback.** If ElevenLabs refuses a voice before the caller hears anything, the next voice is tried and the caller's words are kept. If the agent cannot answer, or drops mid-call, the caller hears an apology or is forwarded to `FALLBACK_PHONE_NUMBER`.
+
+Run one instance. Call state is held in memory.
 
 ### LiveKit
 
@@ -115,7 +167,14 @@ cd pipecat-python
 uv run --with-requirements requirements.txt python -m unittest -v
 ```
 
-For live speech, add [elevenlabs_voice.py](pipecat-python/elevenlabs_voice.py) to your Pipecat 1.18.0 app and install the [starter requirements](pipecat-python/requirements.txt). Set `ELEVENLABS_API_KEY` on the server. The factory uses Tim Hook by default. To use Eddie, set `ELEVENLABS_VOICE_ID=l7kNoIfnJKPg7779LI2t`.
+To talk to a complete agent in your browser, set `ELEVENLABS_API_KEY`, `OPENAI_API_KEY` and `DEEPGRAM_API_KEY`, run [bot.py](pipecat-python/bot.py) and open http://localhost:7860.
+
+```bash
+cd pipecat-python
+uv run --with-requirements requirements.txt bot.py
+```
+
+To add speech to your own app instead, add [elevenlabs_voice.py](pipecat-python/elevenlabs_voice.py) to your Pipecat 1.18.0 app and install the [starter requirements](pipecat-python/requirements.txt). Set `ELEVENLABS_API_KEY` on the server. The factory uses Tim Hook by default. To use Eddie, set `ELEVENLABS_VOICE_ID=l7kNoIfnJKPg7779LI2t`.
 
 Place the speech service after your text generator and before audio output. This example assumes your app already defines `transport`, `stt` and `llm`.
 
@@ -124,6 +183,17 @@ from pipecat.pipeline.pipeline import Pipeline
 from elevenlabs_voice import create_tts
 
 pipeline = Pipeline([transport.input(), stt, llm, create_tts(), transport.output()])
+```
+
+## Tests
+
+All tests run offline without credentials. [CI](.github/workflows/ci.yml) runs them for every starter, then builds and starts each Docker image.
+
+```bash
+(cd twilio-elevenlabs && npm ci && npm test)
+node --test tests/launchers.test.mjs
+(cd livekit-python && uv run --with-requirements requirements.txt python -m unittest)
+(cd pipecat-python && uv run --with-requirements requirements.txt python -m unittest)
 ```
 
 ## Plan a Vapi voice integration
@@ -144,7 +214,7 @@ For Retell, look up the replacement `voice_id` in the target workspace and enter
 
 In a GitHub fork with Actions enabled, open **Actions → Audit ElevenLabs voice IDs → Run workflow**. It also runs on pushes to `main` and on pull requests. Cloning locally does not start CI.
 
-The workflow pins [AIVoiceDB v1.1.0](https://github.com/aivoicedb/dec31-audit-action/releases/tag/v1.1.0) and checks LiveKit, Pipecat, Vapi and Retell starter files plus `.env.example`. It skips the Pipecat reference map and Python test fixtures. The scan runs offline without an ElevenLabs key.
+The workflow pins [AIVoiceDB v1.1.0](https://github.com/aivoicedb/dec31-audit-action/releases/tag/v1.1.0) and checks the LiveKit, Pipecat, Twilio, Vapi and Retell starter files plus `.env.example` and `render.yaml`. It skips the Pipecat reference map and test fixtures. The scan runs offline without an ElevenLabs key.
 
 Open the run summary for counts and audition links. A match fails the check. Download **voice-migration** under **Artifacts** within one day for Markdown, HTML and JSON with relative paths and line numbers. Review dynamic IDs separately. For Retell, set `RETELL_VOICE_ID` to the `voice_id` returned by List Voices in the target workspace.
 

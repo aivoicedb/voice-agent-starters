@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+services:
+  - type: worker
+    name: livekit-voice-agent
+    runtime: docker
+    plan: starter # Background workers have no free plan on Render.
+    rootDir: livekit-python
+    autoDeployTrigger: "off"
+    envVars:
+      - key: LIVEKIT_URL
+        sync: false
+      - key: LIVEKIT_API_KEY
+        sync: false
+      - key: LIVEKIT_API_SECRET
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: DEEPGRAM_API_KEY
+        sync: false
+      - key: ELEVENLABS_VOICE_ID
+        value: apOzcbHULxCnvWfHPd41

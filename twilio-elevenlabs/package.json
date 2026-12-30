@@ -1,0 +1,15 @@
+{
+  "name": "twilio-elevenlabs-starter",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node index.mjs",
+    "test": "node --test --test-timeout=8000 --test-force-exit"
+  },
+  "dependencies": {
+    "twilio": "6.4.1",
+    "ws": "8.23.4"
+  }
+}

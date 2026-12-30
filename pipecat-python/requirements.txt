@@ -1,1 +1,1 @@
-pipecat-ai[elevenlabs]==1.18.0
+pipecat-ai[deepgram,elevenlabs,openai,runner,silero,webrtc]==1.18.0

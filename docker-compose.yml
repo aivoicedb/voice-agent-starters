@@ -1,0 +1,32 @@
+# Copy .env.example to .env, fill in the values your starter needs, then start one of them:
+#   docker compose up livekit
+#   docker compose up pipecat
+#   docker compose up twilio
+services:
+  livekit:
+    build: ./livekit-python
+    env_file: .env
+    profiles: [livekit]
+    init: true
+    restart: on-failure:3
+    stop_grace_period: 30s
+
+  # Browser audio uses WebRTC, which needs the host network. The bot listens on localhost only.
+  # Docker Desktop: turn on Settings > Resources > Network > Enable host networking.
+  pipecat:
+    build: ./pipecat-python
+    env_file: .env
+    profiles: [pipecat]
+    init: true
+    network_mode: host
+    restart: on-failure:3
+
+  twilio:
+    build: ./twilio-elevenlabs
+    env_file: .env
+    environment:
+      PORT: "8080"
+    profiles: [twilio]
+    init: true
+    ports: ["127.0.0.1:8080:8080"]
+    restart: on-failure:3

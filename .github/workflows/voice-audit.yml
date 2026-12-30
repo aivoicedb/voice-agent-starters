@@ -21,10 +21,13 @@ jobs:
             /livekit-python/
             /pipecat-python/
             /retell/
+            /twilio-elevenlabs/
             /vapi/
+            /render.yaml
             /.env.example
             !/pipecat-python/voice_ids.json
             !**/test_*.py
+            !**/*.test.mjs
       - name: Check for retiring and legacy IDs
         id: audit
         uses: aivoicedb/dec31-audit-action@36af61b862589372c9080c8198fe6fb33684e921 # v1.1.0
