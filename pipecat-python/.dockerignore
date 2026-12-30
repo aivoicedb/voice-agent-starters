@@ -1,0 +1,7 @@
+*
+!requirements.txt
+!*.py
+!*.mjs
+!package*.json
+test_*.py
+*.test.mjs

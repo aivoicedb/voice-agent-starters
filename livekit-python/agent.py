@@ -20,6 +20,23 @@ DEFAULT_HQ_VOICE_ID = "apOzcbHULxCnvWfHPd41"  # Tim Hook
 INFINITY_FALLBACK_ID = "l7kNoIfnJKPg7779LI2t"  # Eddie (Infinity)
 
 
+def create_tts() -> elevenlabs.TTS:
+    # The plugin only reads ELEVEN_API_KEY by itself, so pass our key explicitly.
+    api_key = os.getenv("ELEVENLABS_API_KEY", "").strip()
+    if not api_key:
+        raise ValueError("Set ELEVENLABS_API_KEY before starting the agent.")
+    return elevenlabs.TTS(
+        api_key=api_key,
+        voice_id=os.getenv("ELEVENLABS_VOICE_ID", "").strip() or DEFAULT_HQ_VOICE_ID,
+        model="eleven_flash_v2_5",
+        voice_settings=elevenlabs.VoiceSettings(
+            stability=0.58,
+            similarity_boost=0.78,
+            style=0.15,
+        ),
+    )
+
+
 class SupportVoiceAgent(Agent):
     def __init__(self) -> None:
         super().__init__(
@@ -33,21 +50,11 @@ class SupportVoiceAgent(Agent):
 async def entrypoint(ctx: JobContext) -> None:
     await ctx.connect()
 
-    voice_id = os.getenv("ELEVENLABS_VOICE_ID", DEFAULT_HQ_VOICE_ID)
-
     session = AgentSession(
         vad=silero.VAD.load(),
         stt=deepgram.STT(model="nova-3"),
         llm=openai.LLM(model="gpt-4o-mini"),
-        tts=elevenlabs.TTS(
-            voice_id=voice_id,
-            model="eleven_flash_v2_5",
-            voice_settings=elevenlabs.VoiceSettings(
-                stability=0.58,
-                similarity_boost=0.78,
-                style=0.15,
-            ),
-        ),
+        tts=create_tts(),
     )
 
     await session.start(agent=SupportVoiceAgent(), room=ctx.room)
