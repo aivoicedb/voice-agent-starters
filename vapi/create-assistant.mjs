@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * Create a Dec-31 safe Vapi AI inbound support assistant using ElevenLabs Flash v2.5.
- * Voice Library pick: Tim Hook (apOzcbHULxCnvWfHPd41), 2x credits, can vary by plan
- * More measured: Marcus (egdQA558M1sKeWXK6DIf), same credits
+ * Voice Library pick: Marcus (egdQA558M1sKeWXK6DIf), 2x credits, can vary by plan
+ * For sales calls: Tim Hook (apOzcbHULxCnvWfHPd41), same credits
  * Infinity alternative (paid API):   Eddie  (l7kNoIfnJKPg7779LI2t)
  *
  * Usage:

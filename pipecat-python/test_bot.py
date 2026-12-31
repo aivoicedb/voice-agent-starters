@@ -41,7 +41,7 @@ class BotTests(unittest.IsolatedAsyncioTestCase):
         ):
             bot.build_worker(transport)
         speech = next(s for s in order if isinstance(s, ElevenLabsTTSService))
-        self.assertEqual(speech.settings.voice, "apOzcbHULxCnvWfHPd41")
+        self.assertEqual(speech.settings.voice, "egdQA558M1sKeWXK6DIf")
         self.assertEqual(order.index(transport.output()), order.index(speech) + 1)
         self.assertIn("on_client_connected", transport.handlers)
 
