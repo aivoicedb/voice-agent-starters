@@ -20,4 +20,4 @@ services:
       - key: DEEPGRAM_API_KEY
         sync: false
       - key: ELEVENLABS_VOICE_ID
-        value: apOzcbHULxCnvWfHPd41
+        value: egdQA558M1sKeWXK6DIf

@@ -9,9 +9,10 @@
  */
 export const ROUTE_URL = 'https://aivoicedb.com/api/route';
 
+const JOSEPH = '8fcyCHOzlKDlxh1InJSf'; // 1x credits
 export const BUILT_IN_VOICES = [
-  'apOzcbHULxCnvWfHPd41', // Tim Hook, 2x credits (can vary by plan)
   'egdQA558M1sKeWXK6DIf', // Marcus, 2x credits (can vary by plan)
+  JOSEPH,
 ];
 
 const VOICE_ID = /^[A-Za-z0-9]{20}$/;
@@ -48,8 +49,8 @@ export async function voicesForCall({ pinnedVoiceId, useCase, tier, routeUrl = R
     if (!routed.length) throw new Error('Voice lookup returned no usable voice IDs');
   } catch (error) {
     log.warn(`${error.message}. Using the built-in voice list.`);
-    // The built-in voices use extra credits, so a 1x request skips them.
-    routed = tier === '1x' ? [] : BUILT_IN_VOICES;
+    // Marcus uses extra credits, so a 1x request gets Joseph alone.
+    routed = tier === '1x' ? [JOSEPH] : BUILT_IN_VOICES;
   }
   return [...new Set([pinnedVoiceId, ...routed].filter(Boolean)), null];
 }

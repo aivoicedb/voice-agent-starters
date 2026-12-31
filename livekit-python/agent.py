@@ -2,8 +2,8 @@
 LiveKit Voice Agent starter with ElevenLabs Flash v2.5 (Dec 31, 2026 safe).
 
 Voice IDs:
-- Paid Voice Library, upbeat (default, 2x credits, can vary by plan): apOzcbHULxCnvWfHPd41 (Tim Hook)
-- Paid Voice Library, clear and more measured (2x credits, can vary by plan): egdQA558M1sKeWXK6DIf (Marcus)
+- Paid Voice Library, clear, for support (default, 2x credits, can vary by plan): egdQA558M1sKeWXK6DIf (Marcus)
+- Paid Voice Library, fast and upbeat, for sales calls (2x credits, can vary by plan): apOzcbHULxCnvWfHPd41 (Tim Hook)
 - Infinity alternative (paid API):     l7kNoIfnJKPg7779LI2t (Eddie, replaces retiring Eric)
 
 Audition & compare more voices: https://aivoicedb.com/platforms/livekit-and-pipecat
@@ -16,7 +16,7 @@ from livekit.plugins import deepgram, elevenlabs, openai, silero
 
 load_dotenv()
 
-DEFAULT_HQ_VOICE_ID = "apOzcbHULxCnvWfHPd41"  # Tim Hook
+DEFAULT_HQ_VOICE_ID = "egdQA558M1sKeWXK6DIf"  # Marcus
 INFINITY_FALLBACK_ID = "l7kNoIfnJKPg7779LI2t"  # Eddie (Infinity)
 
 

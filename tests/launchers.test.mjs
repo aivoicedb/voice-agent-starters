@@ -25,7 +25,7 @@ test('vapi: sends the assistant with the default voice, or your override', () =>
   assert.equal(status, 0);
   assert.equal(sent.url, 'https://api.vapi.ai/assistant');
   assert.equal(sent.headers.Authorization, 'Bearer offline-test');
-  assert.deepEqual(sent.body.voice, { provider: '11labs', voiceId: 'apOzcbHULxCnvWfHPd41', model: 'eleven_flash_v2_5' });
+  assert.deepEqual(sent.body.voice, { provider: '11labs', voiceId: 'egdQA558M1sKeWXK6DIf', model: 'eleven_flash_v2_5' });
   const custom = run('vapi/create-assistant.mjs', { VAPI_API_KEY: 'offline-test', ELEVENLABS_VOICE_ID: 'l7kNoIfnJKPg7779LI2t' });
   assert.equal(custom.sent.body.voice.voiceId, 'l7kNoIfnJKPg7779LI2t');
 });

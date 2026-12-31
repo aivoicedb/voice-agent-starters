@@ -8,9 +8,9 @@ import WebSocket, { WebSocketServer } from 'ws';
 import { createServer, readConfig } from './server.mjs';
 import { fetchJson, voicesForCall } from './voices.mjs';
 
-const TIM = 'apOzcbHULxCnvWfHPd41';
 const MARCUS = 'egdQA558M1sKeWXK6DIf';
 const JOSEPH = '8fcyCHOzlKDlxh1InJSf';
+const COLBY = 'XXxEgZQUteXm4aqJs5PQ';
 const ORIGIN = 'https://calls.example.com';
 const ENV = {
   PUBLIC_BASE_URL: ORIGIN,
@@ -41,7 +41,7 @@ async function fakeRoute(statuses = [], answer) {
   const url = await listen(http.createServer((req, res) => {
     seen.push(new URL(req.url, 'http://x').searchParams);
     res.writeHead(statuses[seen.length - 1] ?? 200, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify(answer ?? { primary: { voice_id: TIM }, alternatives: [{ voice_id: MARCUS }, { voice_id: JOSEPH }] }));
+    res.end(JSON.stringify(answer ?? { primary: { voice_id: MARCUS }, alternatives: [{ voice_id: JOSEPH }, { voice_id: COLBY }] }));
   }));
   return { url: `${url}/api/route`, seen };
 }
@@ -179,7 +179,7 @@ test('media socket: a replayed signature without the one-time token never reache
   const token = /name="token" value="([^"]+)"/.exec(first.twiml)[1];
   replay.send(JSON.stringify({ event: 'start', start: { streamSid: 'MZ2', callSid: 'CA2', customParameters: { token } } }));
   assert.equal((await once(replay, 'close'))[0], 1008);
-  assert.deepEqual(elevenLabs.voices, [TIM]);
+  assert.deepEqual(elevenLabs.voices, [MARCUS]);
   first.socket.close();
 });
 
@@ -206,12 +206,12 @@ test('call: audio flows both ways, barge-in clears, pings are answered, goodbye 
 
 test('voice fallback: a rejected voice moves to the next one and keeps what the caller said', async () => {
   const { base, elevenLabs } = await startApp({
-    eleven: { onStart: (socket, voice) => (voice === MARCUS ? setTimeout(speak, 50, socket) : socket.close(1008, 'voice not available')) },
+    eleven: { onStart: (socket, voice) => (voice === JOSEPH ? setTimeout(speak, 50, socket) : socket.close(1008, 'voice not available')) },
   });
   const { socket } = await call(base);
   socket.send(JSON.stringify({ event: 'media', media: { payload: 'ZWFybHk=' } }));
   await once(socket, 'got:media');
-  assert.deepEqual(elevenLabs.voices, [TIM, MARCUS]);
+  assert.deepEqual(elevenLabs.voices, [MARCUS, JOSEPH]);
   assert.ok(elevenLabs.received.some((m) => m.user_audio_chunk === 'ZWFybHk='));
   socket.close();
 });
@@ -220,14 +220,14 @@ test("voice fallback: when overrides are not allowed, the agent's own voice answ
   const { base, elevenLabs } = await startApp({ eleven: { onStart: (socket, voice) => (voice ? socket.close(1008) : speak(socket)) } });
   const { socket } = await call(base);
   await once(socket, 'got:media');
-  assert.deepEqual(elevenLabs.voices, [TIM, MARCUS, null]);
+  assert.deepEqual(elevenLabs.voices, [MARCUS, JOSEPH, null]);
   socket.close();
 });
 
 test('voice fallback: caller audio survives a voice that starts and then fails before speaking', async () => {
   let first;
   const { base, elevenLabs } = await startApp({
-    eleven: { onStart: (socket, voice) => { socket.send(metadata()); if (voice === TIM) first = socket; else setTimeout(() => socket.send(audio('aGVsbG8=')), 30); } },
+    eleven: { onStart: (socket, voice) => { socket.send(metadata()); if (voice === MARCUS) first = socket; else setTimeout(() => socket.send(audio('aGVsbG8=')), 30); } },
   });
   const { socket } = await call(base);
   const heard = () => elevenLabs.received.filter((m) => m.user_audio_chunk === 'aGVscA==').length;
@@ -265,10 +265,10 @@ test('shutdown closes the caller and the ElevenLabs conversation', async () => {
 });
 
 test('voice fallback: a conversation that never starts times out and moves on', async () => {
-  const { base, elevenLabs } = await startApp({ eleven: { onStart: (socket, voice) => voice === TIM || speak(socket) } });
+  const { base, elevenLabs } = await startApp({ eleven: { onStart: (socket, voice) => voice === MARCUS || speak(socket) } });
   const { socket } = await call(base);
   await once(socket, 'got:media');
-  assert.deepEqual(elevenLabs.voices, [TIM, MARCUS]);
+  assert.deepEqual(elevenLabs.voices, [MARCUS, JOSEPH]);
   socket.close();
 });
 
@@ -287,7 +287,7 @@ test('failed call: a drop after the caller heard the agent does not restart the 
   const { base, elevenLabs } = await startApp({ eleven: { onStart: (socket) => { speak(socket); setTimeout(() => socket.terminate(), 30); } } });
   const { socket } = await call(base);
   await once(socket, 'close');
-  assert.deepEqual(elevenLabs.voices, [TIM]);
+  assert.deepEqual(elevenLabs.voices, [MARCUS]);
   assert.match(await ended(base), /Sorry, we are having trouble/);
 });
 
@@ -322,20 +322,20 @@ test('caller hangs up: the ElevenLabs conversation is closed, so it stops costin
 
 test('voice lookup: retries, falls back, pins and respects the 1x tier', async () => {
   const pick = (route, extra = {}) => voicesForCall({ useCase: 'support', tier: 'any', routeUrl: route.url, retry: RETRY, log: QUIET, ...extra });
-  // These IDs are not in the built-in list, so this only passes if the live answer is really used.
-  const live = { primary: { voice_id: JOSEPH }, alternatives: [{ voice_id: 'l7kNoIfnJKPg7779LI2t' }, { voice_id: TIM }] };
-  assert.deepEqual(await pick(await fakeRoute([], live), { tier: '1x' }), [JOSEPH, 'l7kNoIfnJKPg7779LI2t', null]);
+  // The first two IDs are not in the built-in list, so this only passes if the live answer is really used.
+  const live = { primary: { voice_id: COLBY }, alternatives: [{ voice_id: 'l7kNoIfnJKPg7779LI2t' }, { voice_id: MARCUS }] };
+  assert.deepEqual(await pick(await fakeRoute([], live), { tier: '1x' }), [COLBY, 'l7kNoIfnJKPg7779LI2t', null]);
   const flaky = await fakeRoute([503]);
-  assert.deepEqual(await pick(flaky), [TIM, MARCUS, null]);
+  assert.deepEqual(await pick(flaky), [MARCUS, JOSEPH, null]);
   assert.equal(flaky.seen.length, 2);
   const down = await fakeRoute([500, 500, 500]);
-  assert.deepEqual(await pick(down), [TIM, MARCUS, null]);
-  assert.deepEqual(await pick(await fakeRoute([500, 500, 500]), { tier: '1x' }), [null]);
+  assert.deepEqual(await pick(down), [MARCUS, JOSEPH, null]);
+  assert.deepEqual(await pick(await fakeRoute([500, 500, 500]), { tier: '1x' }), [JOSEPH, null]);
   const refused = await fakeRoute([400]);
-  assert.deepEqual(await pick(refused), [TIM, MARCUS, null]);
+  assert.deepEqual(await pick(refused), [MARCUS, JOSEPH, null]);
   assert.equal(refused.seen.length, 1, 'a 400 is not retried');
-  assert.deepEqual(await pick(await fakeRoute([], { primary: { voice_id: '../bad' } })), [TIM, MARCUS, null]);
-  assert.deepEqual(await pick(await fakeRoute(), { pinnedVoiceId: MARCUS }), [MARCUS, TIM, null]);
+  assert.deepEqual(await pick(await fakeRoute([], { primary: { voice_id: '../bad' } })), [MARCUS, JOSEPH, null]);
+  assert.deepEqual(await pick(await fakeRoute(), { pinnedVoiceId: JOSEPH }), [JOSEPH, MARCUS, null]);
 });
 
 test('errors never include the API key or a signed URL', async () => {
